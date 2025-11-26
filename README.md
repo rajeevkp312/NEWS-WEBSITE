@@ -86,17 +86,6 @@ A modern digital news website for Anurag Mishra built with MongoDB, Express.js, 
    # MongoDB
    MONGO_URI=mongodb://127.0.0.1:27017/anurag_blog
 
-   # Auth
-   JWT_SECRET=your-super-secret-jwt-key-here
-   JWT_EXPIRES_IN=7d
-
-   # Admin Seed
-   ADMIN_NAME=Admin User
-   ADMIN_EMAIL=admin@example.com
-   ADMIN_PASSWORD=ChangeMe123!
-
-   # SendGrid
-   SENDGRID_API_KEY=your-sendgrid-api-key-here
 
    # CORS
    CORS_ORIGIN=http://localhost:5173,http://localhost:3000
