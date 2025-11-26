@@ -1,0 +1,515 @@
+@import "tailwindcss";
+@import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@300;400;500;600;700&family=Montserrat:wght@300;400;500;600;700&display=swap');
+
+/* Design Tokens - LV Inspired */
+:root {
+  /* Light Mode Palette - Elegant Cream & Brown */
+  --background: 40 40% 97%;
+  --foreground: 30 30% 20%;
+
+  --card: 0 0% 100%;
+  --card-foreground: 30 30% 20%;
+
+  --popover: 0 0% 100%;
+  --popover-foreground: 30 30% 20%;
+
+  --primary: 30 30% 25%;
+  --primary-foreground: 40 40% 97%;
+
+  --secondary: 40 25% 94%;
+  --secondary-foreground: 30 30% 20%;
+
+  --muted: 40 25% 96%;
+  --muted-foreground: 30 30% 30%;
+
+  --accent: 43 74% 49%;
+  --accent-foreground: 0 0% 100%;
+
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 0 0% 98%;
+
+  --border: 40 25% 90%;
+  --input: 40 25% 90%;
+  --ring: 43 74% 49%;
+
+  --radius: 0rem;
+}
+
+.dark {
+  /* Dark Mode Palette */
+  --background: 30 15% 8%;
+  --foreground: 40 30% 95%;
+
+  --card: 30 15% 12%;
+  --card-foreground: 40 30% 95%;
+
+  --popover: 30 15% 12%;
+  --popover-foreground: 40 30% 95%;
+
+  --primary: 45 85% 55%;
+  --primary-foreground: 30 15% 8%;
+
+  --secondary: 30 20% 18%;
+  --secondary-foreground: 40 30% 95%;
+
+  --muted: 30 20% 16%;
+  --muted-foreground: 40 20% 65%;
+
+  --accent: 45 85% 55%;
+  --accent-foreground: 30 15% 8%;
+
+  --destructive: 0 70% 50%;
+  --destructive-foreground: 40 30% 95%;
+
+  --border: 30 20% 22%;
+  --input: 30 20% 22%;
+  --ring: 45 85% 55%;
+}
+
+@layer base {
+  *, ::before, ::after {
+    border-color: hsl(var(--border));
+  }
+  
+  html, body {
+    margin: 0;
+    padding: 0;
+    font-family: 'Montserrat', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+    letter-spacing: 0.02em;
+  }
+  
+  body {
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    transition: background-color 0.5s cubic-bezier(0.4, 0, 0.2, 1), color 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  /* Typography */
+  h1, h2, h3, h4, h5, h6 {
+    font-family: 'Cormorant Garamond', Georgia, serif;
+    font-weight: 600;
+    letter-spacing: 0.03em;
+  }
+  
+  /* Darker Placeholder Text */
+  ::placeholder {
+    color: hsl(30 30% 35%) !important;
+    opacity: 1 !important;
+  }
+  
+  input::placeholder,
+  textarea::placeholder {
+    color: hsl(30 30% 35%) !important;
+    opacity: 1 !important;
+  }
+  
+  /* Premium Animations */
+  * {
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+  
+  button, a {
+    transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  }
+
+  /* Dark mode specific improvements */
+  .dark {
+    /* Ensure button visibility in dark mode */
+    button {
+      transition: all 0.2s ease;
+    }
+    
+    /* Fix card backgrounds in dark mode */
+    .bg-card {
+      background-color: hsl(var(--card));
+      color: hsl(var(--card-foreground));
+    }
+    
+    /* Improve muted text visibility */
+    .text-muted-foreground {
+      color: hsl(var(--muted-foreground));
+    }
+    
+    /* Fix white backgrounds in dark mode - removed to allow custom backgrounds */
+    
+    /* Ensure proper contrast for badges */
+    .bg-orange-100 {
+      background-color: hsl(25 95% 25%);
+      color: hsl(25 95% 85%);
+    }
+    
+    .dark\:bg-orange-900 {
+      background-color: hsl(25 95% 25%);
+    }
+    
+    .dark\:text-orange-200 {
+      color: hsl(25 95% 85%);
+    }
+    
+    /* Fix card titles in dark mode - more specific targeting */
+    .font-bold.text-xl, .font-bold.text-2xl, .font-bold.text-3xl {
+      color: hsl(var(--card-foreground)) !important;
+    }
+    
+    /* Fix button text in cards */
+    .bg-card button, [class*="Card"] button {
+      color: hsl(var(--card-foreground)) !important;
+    }
+    
+    /* Fix ghost buttons specifically */
+    button[class*="variant-ghost"], .variant-ghost {
+      color: hsl(var(--card-foreground)) !important;
+    }
+    
+    /* Ensure proper hover states */
+    .group:hover .group-hover\:text-primary {
+      color: hsl(var(--primary)) !important;
+    }
+    
+    /* Force all text in cards to be visible - aggressive approach */
+    [class*="Card"] h3, [class*="Card"] h2, [class*="Card"] h1 {
+      color: hsl(var(--card-foreground)) !important;
+    }
+    
+    /* Force all paragraph text in cards */
+    [class*="Card"] p {
+      color: hsl(var(--muted-foreground)) !important;
+    }
+    
+    /* Force all button text in cards */
+    [class*="Card"] button span, [class*="Card"] button {
+      color: hsl(var(--card-foreground)) !important;
+    }
+    
+    /* Target breaking news section specifically */
+    section#breaking h3 {
+      color: hsl(var(--card-foreground)) !important;
+    }
+    
+    section#breaking button {
+      color: hsl(var(--card-foreground)) !important;
+    }
+    
+    /* Override any Tailwind classes that might be hiding text */
+    .text-black {
+      color: hsl(var(--card-foreground)) !important;
+    }
+    
+    /* Force visibility for any element with font-bold class */
+    .font-bold {
+      color: hsl(var(--card-foreground)) !important;
+    }
+    
+    /* Nuclear option - force all text to be visible */
+    section#breaking * {
+      color: hsl(var(--card-foreground)) !important;
+    }
+    
+    /* Override muted text in breaking section */
+    section#breaking .text-muted-foreground {
+      color: hsl(var(--muted-foreground)) !important;
+    }
+    
+    /* Ensure all divs with text content are visible */
+    div h3, div h2, div h1 {
+      color: hsl(var(--card-foreground)) !important;
+    }
+    
+    /* Dark mode video cards styling */
+    #youtube-videos .group {
+      background-color: hsl(215 25% 18%) !important;
+      border-color: hsl(215 25% 25%) !important;
+    }
+    
+    #youtube-videos .group h3 {
+      color: white !important;
+    }
+    
+    #youtube-videos .group p {
+      color: hsl(215 20% 85%) !important;
+    }
+    
+    #youtube-videos .group .text-muted-foreground {
+      color: hsl(215 20% 75%) !important;
+    }
+    
+    #youtube-videos .group button {
+      color: white !important;
+      background-color: transparent !important;
+    }
+    
+    #youtube-videos .group button:hover {
+      background-color: hsl(0 84% 60%) !important;
+      color: white !important;
+    }
+    
+    /* Dark mode About section cards styling - more aggressive selectors */
+    section#about .group {
+      background-color: hsl(215 25% 18%) !important;
+      border-color: hsl(215 25% 25%) !important;
+    }
+    
+    section#about .group h3 {
+      color: white !important;
+    }
+    
+    section#about .group p {
+      color: hsl(215 20% 85%) !important;
+    }
+    
+    section#about .group .text-muted-foreground {
+      color: hsl(215 20% 75%) !important;
+    }
+    
+    /* Target Card components directly */
+    section#about [data-radix-collection-item] {
+      background-color: hsl(215 25% 18%) !important;
+      border-color: hsl(215 25% 25%) !important;
+    }
+    
+    /* More specific targeting for shadcn Card components */
+    section#about div[class*="rounded"] {
+      background-color: hsl(215 25% 18%) !important;
+      border-color: hsl(215 25% 25%) !important;
+    }
+    
+    section#about div[class*="rounded"] h3 {
+      color: white !important;
+    }
+    
+    section#about div[class*="rounded"] p {
+      color: hsl(215 20% 85%) !important;
+    }
+    
+    /* Nuclear option - target all cards in about section */
+    section#about > div > div > div > div > div {
+      background-color: hsl(215 25% 18%) !important;
+      border: 1px solid hsl(215 25% 25%) !important;
+    }
+    
+    section#about > div > div > div > div > div h3 {
+      color: white !important;
+    }
+    
+    section#about > div > div > div > div > div p {
+      color: hsl(215 20% 85%) !important;
+    }
+  }
+}
+
+/* Light mode About section cards - ensure white background */
+section#about .group {
+  background-color: white !important;
+  border-color: hsl(214.3 31.8% 91.4%) !important;
+}
+
+section#about .group h3 {
+  color: hsl(222.2 84% 4.9%) !important;
+}
+
+section#about .group p {
+  color: hsl(215.4 16.3% 46.9%) !important;
+}
+
+/* Fix footer button text and icon visibility */
+footer button {
+  transition: all 0.2s ease !important;
+}
+
+/* Ensure footer button text is always visible */
+footer button, footer button * {
+  color: hsl(var(--foreground)) !important;
+}
+
+footer button .lucide {
+  opacity: 1 !important;
+}
+
+/* Dark mode footer button visibility */
+.dark footer button, .dark footer button * {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Social media icon colors */
+footer button .text-red-600 {
+  color: #dc2626 !important; /* YouTube Red */
+}
+
+footer button .text-blue-500 {
+  color: #1d9bf0 !important; /* Twitter Blue */
+}
+
+footer button .text-pink-500 {
+  color: #e1306c !important; /* Instagram Pink */
+}
+
+footer button .text-blue-600 {
+  color: #1877f2 !important; /* Facebook Blue */
+}
+
+/* Ensure button text stays visible while icons keep colors */
+footer button:has(.text-red-600) {
+  color: hsl(var(--foreground)) !important;
+}
+
+footer button:has(.text-blue-500) {
+  color: hsl(var(--foreground)) !important;
+}
+
+footer button:has(.text-pink-500) {
+  color: hsl(var(--foreground)) !important;
+}
+
+footer button:has(.text-blue-600) {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Keep icon colors on hover */
+footer button:hover .text-red-600 {
+  color: #dc2626 !important; /* YouTube Red */
+}
+
+footer button:hover .text-blue-500 {
+  color: #1d9bf0 !important; /* Twitter Blue */
+}
+
+footer button:hover .text-pink-500 {
+  color: #e1306c !important; /* Instagram Pink */
+}
+
+footer button:hover .text-blue-600 {
+  color: #1877f2 !important; /* Facebook Blue */
+}
+
+/* Hover states that maintain visibility */
+footer button:hover {
+  background-color: hsl(var(--accent)) !important;
+}
+
+/* Button text on hover - but not icons */
+footer button:hover {
+  color: hsl(var(--accent-foreground)) !important;
+}
+
+/* Override general text rule for icons specifically */
+.dark footer button .text-red-600 {
+  color: #dc2626 !important; /* YouTube Red */
+}
+
+.dark footer button .text-blue-500 {
+  color: #1d9bf0 !important; /* Twitter Blue */
+}
+
+.dark footer button .text-pink-500 {
+  color: #e1306c !important; /* Instagram Pink */
+}
+
+.dark footer button .text-blue-600 {
+  color: #1877f2 !important; /* Facebook Blue */
+}
+
+/* Fix Subscribe section button text visibility */
+section .bg-gradient-to-br button {
+  color: hsl(var(--foreground)) !important;
+}
+
+section .bg-gradient-to-br button * {
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark section .bg-gradient-to-br button {
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark section .bg-gradient-to-br button * {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Specific fix for Contact Our Newsroom button */
+button:has-text("Contact Our Newsroom") {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Alternative selector for Subscribe section buttons */
+section button[class*="variant-ghost"] {
+  color: hsl(var(--foreground)) !important;
+}
+
+section button[class*="variant-ghost"] * {
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark section button[class*="variant-ghost"] {
+  color: hsl(var(--foreground)) !important;
+}
+
+.dark section button[class*="variant-ghost"] * {
+  color: hsl(var(--foreground)) !important;
+}
+
+/* Animations */
+@keyframes marquee {
+  0% { transform: translateX(100%); }
+  100% { transform: translateX(-100%); }
+}
+
+.animate-marquee {
+  animation: marquee 30s linear infinite;
+}
+
+@keyframes fadeInUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: -1000px 0;
+  }
+  100% {
+    background-position: 1000px 0;
+  }
+}
+
+.animate-fadeInUp {
+  animation: fadeInUp 0.8s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}
+
+.animate-shimmer {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    hsla(var(--accent), 0.1) 50%,
+    transparent 100%
+  );
+  background-size: 1000px 100%;
+  animation: shimmer 2s infinite;
+}
+
+
+/* Gold Accent Line */
+.gold-accent {
+  position: relative;
+}
+
+.gold-accent::after {
+  content: '';
+  position: absolute;
+  bottom: -8px;
+  left: 0;
+  width: 60px;
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    hsl(var(--accent)),
+    transparent
+  );
+}
+
+
